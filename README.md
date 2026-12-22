@@ -1,45 +1,124 @@
-# 实用算法工具箱
+![实用算法工具箱｜食堂备餐、多站接驳、型材下料与无障碍通行](docs/gallery/cover.svg)
 
-食堂该先做多少份饭？四位乘客先送谁？上一批型材的尾料能不能接着用？四个离线工具都带有可以改动的样例、对照方案和测试记录。
+<p align="center">
+  <strong><a href="https://github.com/1379475267-svg/practical-algorithms-workshop/archive/refs/heads/main.zip">下载 ZIP</a></strong> ·
+  <a href="output/饭量簿-离线演示.mp4">82 秒演示</a> ·
+  <a href="output/docx/项目说明与试点手册.docx">使用手册</a> ·
+  <a href="#运行与复现">复现步骤</a>
+</p>
 
-**在 GitHub 上选择 Code → Download ZIP，完整解压后双击 [打开作品集.html](打开作品集.html)。** 已经克隆仓库时可直接打开。用 Chrome 或 Edge 即可，运行不需要安装 Node 或 Python。仓库中的 HTML 链接用于查看文件，实际操作请在本机打开。
+**解压后双击 `打开作品集.html`**，用 Chrome 或 Edge 就能试用。四个工具都带样例，计算在本机完成，无需账号、服务器或网络。只想带走一个工具，可以单独复制 `dist` 里对应的 HTML 文件。
 
-![饭量簿根据模拟预报给出首批用量与补餐预留](evidence/screens/meal-home.png)
+## 四个工具，四个实际问题
 
-## 试用
+<table>
+<tr>
+<td width="50%" valign="top">
+<strong>饭量簿 · 食堂备餐</strong>
+<p>午餐预报 480 份，先做多少？从「均衡」切到「保供」，再点「重新测算」。</p>
+<a href="evidence/screens/meal-home.png"><picture><source media="(max-width: 600px)" srcset="docs/gallery/meal-narrow.png"><img src="docs/gallery/meal.png" width="100%" alt="饭量簿运行截图。模拟预报 480 份，建议备餐 465 份，首批 455 份，预留 10 份。"></picture></a>
+<p><a href="docs/01-饭量簿交接.md">备餐步骤</a> · <a href="evidence/screens/meal-research.png">公开实验</a> · <a href="src/meal/engine.ts">算法源码</a></p>
+</td>
+<td width="50%" valign="top">
+<strong>归线 · 多站接驳</strong>
+<p>一辆车送四个人，先送谁？切换「全程最快」和「少绕行」，比较最长绕行时间。</p>
+<a href="evidence/screens/route-home.png"><picture><source media="(max-width: 600px)" srcset="docs/gallery/route-narrow.png"><img src="docs/gallery/route.png" width="100%" alt="归线运行截图。四人返村的路线、送达顺序和到站时间，全程 41 分钟，行程 13.62 公里。"></picture></a>
+<p><a href="docs/02-归线交接.md">四人四站</a> · <a href="evidence/screens/route-alternatives.png">方案对照</a> · <a href="src/route/engine.ts">算法源码</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<strong>余尺 · 型材下料</strong>
+<p>做展示架要切 12 件零件。先用两根旧料，再把合格的尾料登记入库，接着开下一单。</p>
+<a href="evidence/screens/stock-home.png"><picture><source media="(max-width: 600px)" srcset="docs/gallery/stock-narrow.png"><img src="docs/gallery/stock.png" width="100%" alt="余尺运行截图。展示架 12 件零件的排料图，用掉两根旧料，计划采购三根新料。"></picture></a>
+<p><a href="docs/03-余尺交接.md">两批订单</a> · <a href="evidence/screens/stock-ledger.png">余料台账</a> · <a href="src/stock/engine.ts">算法源码</a></p>
+</td>
+<td width="50%" valign="top">
+<strong>连步 · 无障碍通行</strong>
+<p>宿舍到教学楼有两处障碍。分别勾选 A、B，再同时勾选，看看整条路什么时候能走通。</p>
+<a href="evidence/screens/access-home.png"><picture><source media="(max-width: 600px)" srcset="docs/gallery/access-narrow.png"><img src="docs/gallery/access.png" width="100%" alt="连步运行截图。清禾校园模拟路网中，同时改造 A、B 两段后，宿舍到教学楼的通路长 360 米。"></picture></a>
+<p><a href="docs/附录-连步完整评估.md">完整评估</a> · <a href="evidence/screens/access-compare.png">方案比较</a> · <a href="src/access/engine.ts">算法源码</a></p>
+</td>
+</tr>
+</table>
 
-从入口选择工具，也可以直接打开 `dist` 里的单个 HTML。刷新或退出前从「文件」保存完整 JSON。导入样例会替换当前内容，请先导出。表格支持 CSV 及从 Excel 复制的制表符文本，不能直接读取 xlsx。单份导入文件上限 2.5 MB。
+四张图都截自 Chrome 离线运行的内置模拟样例。点击图片可查看完整页面。[查看截图脚本](scripts/readme-screens.mjs)
 
-[82 秒字幕操作演示](output/饭量簿-离线演示.mp4)使用实际离线 Chrome 画面，按步骤剪辑，增加了高亮和说明，无配音。[6 页 Word 手册](output/docx/项目说明与试点手册.docx)最后两页为空白试点表。浏览器若下载文件，请到解压目录内的 output 文件夹直接打开。
+## 先试一趟四人接驳
 
-| 场景 | 工具与使用说明 | 可核对的结果 |
-|---|---|---|
-| 食堂备餐 | [饭量簿](dist/饭量簿.html)　[操作与回测](docs/01-饭量簿交接.md) | 南特 2019 年 11,629 个站点日，当天修正的平均绝对偏差从 21.97 到 20.96 份。多备有所增加，未测校园节约 |
-| 多站接驳 | [归线](dist/归线.html)　[四人四站](docs/02-归线交接.md) | 3,960 组分区模拟任务，用次月车程估计总用时比最近优先低 3.05%，101 组更慢 |
-| 型材下料 | [余尺](dist/余尺.html)　[连续订单](docs/03-余尺交接.md) | 新一组 480 个模拟订单，常规买 1,702 根，单笔节料 1,749 根，连续周转 1,684 根 |
-| 无障碍通行 | [连步](dist/连步.html)　[完整评估](docs/附录-连步完整评估.md) | 120 组模拟路网中 11 组覆盖人次更多，109 组持平。共多 185 人次，方案估价合计多 55,500 元。未作真实工程试验 |
+打开 [归线](dist/归线.html) 的「四人返村」样例。乘客在镇客运站同时上车，11:20 出发，每站停 1 分钟，不返程。四个下车点有 **24 种顺序**，其中 17 种能让所有人准点到达。
 
-## 验收材料
+| 目标 | 下车顺序 | 总用时 | 最大绕行时间 |
+| :--- | :--- | ---: | ---: |
+| 全程最快 | 竹溪口 → 荷塘村 → 石桥村 → 新田社 | 41 分钟 | 31 分钟 |
+| 少绕行 | 新田社 → 竹溪口 → 荷塘村 → 石桥村 | 43 分钟 | 23 分钟 |
+| 里程最短 | 竹溪口 → 新田社 → 石桥村 → 荷塘村 | 43 分钟 | 25 分钟 |
 
-- [简要交接](阶段验收.md)保存第一次未通过的项目、修正和复测结果。两个阶段的命令输出见 [主验收](evidence/accept-first.txt) 和 [补充验收](evidence/accept-other.txt)。
-- [数据口径](data/README.md) · [GitHub 参考项目与依赖许可](docs/GitHub与许可.md) · [现场验证清单](docs/现场验证清单.md)
-- samples 存放模拟订单、时间矩阵、可继续操作的 JSON 和空白 CSV。evidence/screens 是实跑界面。evidence 中 csv.gz、json.gz 可以用支持 gzip 的工具解压。运行时间依电脑和负载而变。
+这里的绕行时间指乘客比直接到达目的地多坐的时间。第一种方案和每次先去最近一站一样快。第二种方案让车多跑 **2 分钟**，把最长的额外乘车时间缩短了 **8 分钟**。打开「北桥封闭」，还能看到道路变化怎样影响顺序。
 
-## 从源代码复现
+## 换一批数据，结果怎样
 
-工作环境为 Windows、Node.js 24.14.1、Python 3.12.10、Chrome 159、Edge 159。在解压后的项目根目录打开 PowerShell。首次装依赖需要联网或本机缓存。为保留原始验收记录，建议先复制一份再跑，脚本会重生成 dist、samples 和 evidence 中的对应产物。
+| 工具 | 比较范围 | 结果与局限 |
+| :--- | :--- | :--- |
+| [饭量簿](docs/01-饭量簿交接.md) | 法国南特 2019 年，11,629 个站点日 | 当天修正后，平均绝对偏差从 **21.97 份降至 20.96 份**。多备份数有所增加，尚未测量厨余变化。 |
+| [归线](docs/02-归线交接.md) | 纽约出租车分区车程，3,960 组模拟任务 | 用一月数据排顺序、二月数据复算，总估计用时比最近优先低 **3.05%**。其中 101 组更慢。 |
+| [余尺](docs/03-余尺交接.md) | 40 组连续模拟订单，每组 12 单 | 常规排法采购 **1,702 根**，单笔节料 1,749 根，连续周转 1,684 根。单笔损耗较低也可能让后续采购增加。 |
+| [连步](docs/附录-连步完整评估.md) | 120 组模拟路网，组合枚举与逐段贪心 | 组合枚举覆盖 **30,068 人次**，逐段贪心覆盖 29,883 人次。11 组提高，109 组持平。预算上限相同，所选方案估价合计多 55,500 元。 |
+
+这些数字来自公开记录回测和模拟实验。路线图仅供比较顺序，排料图与通行方案还需要现场核实。[数据来源与筛选条件](data/README.md) · [现场验证清单](docs/现场验证清单.md)
+
+## 运行与复现
+
+**直接使用**　可以从仓库的 **Code → Download ZIP** 下载，也可以克隆后打开根目录下的 [打开作品集.html](打开作品集.html)。GitHub 网页上的 HTML 链接用于查看文件，实际操作请在本机进行。
+
+```bash
+git clone https://github.com/1379475267-svg/practical-algorithms-workshop.git
+```
+
+**导入和保存**　可以导入 CSV 或粘贴 Excel 复制的制表符文本，单个文件上限 2.5 MB。暂不支持直接读取 `.xlsx`。刷新、关闭或导入其他样例前，请在「文件」中导出完整 JSON，方便下次继续。
+
+[备餐空表](samples/饭量簿-空白模板.csv) · [四站时间矩阵](samples/归线-四站时间矩阵.csv) · [展示架需求](samples/余尺-展示架需求.csv) · [通行记录样例](samples/连步-现场记录示范.csv)
+
+<details>
+<summary><strong>开发与测试</strong>　TypeScript、Preact、Node.js 与浏览器检查</summary>
+
+项目在 Windows、Node.js 24.14.1、Chrome 159 和 Edge 159 下验证。首次安装依赖需要联网或本机缓存。在项目根目录执行以下命令。
 
 ```powershell
 npm.cmd ci
+npm.cmd run verify
+```
+
+这条验证命令会做类型检查、运行 41 项测试、构建四个单文件页面、生成对照数据并执行浏览器检查。它会重写 `dist`、`samples` 和 `evidence` 中的部分文件，需要保留原记录时请先复制一份。
+
+- 只构建页面可用 `npm.cmd run build`。只检查表格末行的空白列可用 `node --test tests/imports.test.mjs`。
+- 构建后用 `node scripts/readme-screens.mjs` 重新截取四张预览。可用 `CHROME_PATH` 指定浏览器位置。
+- `src/meal`、`src/route`、`src/stock`、`src/access` 分别对应四个工具。`engine.ts` 负责计算，`io.ts` 负责读写，`src/common` 放共享组件。
+
+</details>
+
+<details>
+<summary><strong>复核实验</strong>　公开数据、独立求解与完整日志</summary>
+
+记录使用 Python 3.12.10。完成上面的 npm 安装后，在项目根目录的 PowerShell 执行以下命令。
+
+```powershell
 python -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r scripts/requirements-check.txt
 & .\.venv\Scripts\python.exe -X utf8 scripts/accept.py first
 & .\.venv\Scripts\python.exe -X utf8 scripts/accept.py other
 ```
 
-第一阶段从南特冻结表重建，运行全部类型检查、41 个测试和四个页面的离线演示，另做饭量簿双浏览器演练、逐日核对及连步 NetworkX 复核。第二阶段默认基于现有 TLC 汇总数据，复核归线和余尺。若另有上游原始文件，按[数据说明](data/README.md)准备后在第二条验收命令末尾附加 `--local-tlc`。录制这次验收时包含了这个步骤。
+第一阶段重建南特数据，运行工程测试、饭量簿双浏览器演练、逐日核对和连步 NetworkX 复核。第二阶段用 TLC 汇总数据复核归线和余尺。按[数据说明](data/README.md)准备原始 TLC 文件后，可在最后一条命令末尾加 `--local-tlc` 重新生成矩阵。
 
-- 只需构建和基本测试时，完成 npm 安装后运行 `npm.cmd run verify`。单独检查 Excel 最后一行用 `node --test tests/imports.test.mjs`。浏览器路径可以通过 CHROME_PATH、EDGE_PATH 指定。双浏览器缺一时脚本会标记未安装的浏览器为 skipped，请检查实际 JSON。
-- 源码目录中 meal、route、stock、access 分别对应四个原型，common 为通用校验与页面组件。求解核心在各自的 engine.ts，读写在 io.ts。测试在 tests，重现实验在 scripts。
-- 可选重做交付材料时，`node scripts/capture-meal.mjs` 需 Chrome 和带 libass、libx264 的 FFmpeg 与 ffprobe。`python scripts/make_handbook.py` 需 python-docx 1.2.0，表格展示本版核验时的固定结果。重新生成后应复核数据、字体和分页。
-- 离线版中没有服务器、云端存储、真实试点数据或联网地图。完整项目含研究用公开数据，未包含私人物料或用户账户信息。
+可通过 `CHROME_PATH` 和 `EDGE_PATH` 指定浏览器。请检查 JSON 中是否有 `skipped`。CSV 和 JSON 压缩明细用 gzip 解压。演示片由实际浏览器画面剪辑并加字幕，重录需要 Chrome、FFmpeg 和 ffprobe。重新生成手册需要 python-docx 1.2.0，生成后请复核数据和分页。
+
+[验收与失败记录](阶段验收.md) · [第一阶段日志](evidence/accept-first.txt) · [第二阶段日志](evidence/accept-other.txt) · [浏览器记录](evidence/ui.json)
+
+</details>
+
+## 来源与许可
+
+[参考项目与版本](docs/GitHub与许可.md) · [第三方组件许可原文](docs/第三方许可.txt) · [数据来源及使用条件](data/README.md)
+
+离线页面包含 Preact、PapaParse 和 Lucide 的许可说明。各组件和数据沿用各自条款，项目整体暂未指定开源许可证。

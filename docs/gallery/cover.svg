@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 270" width="1280" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">实用算法工具箱</title>
+  <desc id="desc">四条连起来的路线，依次经过饭碗、接驳车、量尺和无障碍通行标志。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".24">
+      <stop stop-color="#0c2f2d"/><stop offset=".52" stop-color="#10453e"/><stop offset="1" stop-color="#19384a"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#f7d394" stop-opacity="0"/><stop offset=".20" stop-color="#f7d394"/>
+      <stop offset=".48" stop-color="#79ebc3"/><stop offset=".69" stop-color="#89bbff"/>
+      <stop offset=".88" stop-color="#ceb5ff"/><stop offset="1" stop-color="#ceb5ff" stop-opacity=".4"/>
+    </linearGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.55" fill="#e6fff2" opacity=".18"/>
+    </pattern>
+    <clipPath id="panel"><rect width="1280" height="270" rx="26"/></clipPath>
+    <path id="route" d="M564 193h24q22 0 38-16l74-74q16-16 38-16h26q20 0 35 15l62 62q18 18 43 18h8q22 0 39-17l63-63q16-16 39-16h12q25 0 41 16l62 62q18 18 43 18h96"/>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1280" height="270" fill="url(#paper)"/>
+    <path fill="url(#points)" d="M576 0h704v270H576Z"/>
+    <g fill="none" stroke="#96dbcb" stroke-width="2.3" opacity=".18">
+      <path d="M475 306 681 100V-15M500 310 704 106V-15M781 291V173q0-17 15-32L961-24M813 291V194q0-17 13-30L1016-26M982 290V-30M870 280l77-78q14-14 36-14h58q20 0 34 14l87 87M1291 22h-94q-20 0-35 15l-106 106q-16 16-38 16H770q-20 0-34-14L575-16"/>
+      <path d="M609 56h237q17 0 31 14l155 155q16 16 40 16h247M557 83h31q20 0 34-14l93-93M1239-12v313"/>
+    </g>
+    <g fill="#72aa9f">
+      <circle cx="681" cy="56" r="4.1"/><circle cx="781" cy="236" r="4.1"/><circle cx="982" cy="188" r="4.1"/>
+      <circle cx="1132" cy="67" r="4.1"/><circle cx="1239" cy="241" r="4.1"/><circle cx="877" cy="70" r="4.1"/>
+    </g>
+    <use href="#route" fill="none" stroke="#10322f" stroke-width="19" opacity=".55"/>
+    <use href="#route" fill="none" stroke="url(#trail)" stroke-width="8"/>
+    <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+      <g transform="translate(65 47)" fill="none" stroke="#a4edce" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+        <path d="M1 0h9l9 9h12M1 10h7l10-10h13M1 20h9l6-6h7"/>
+        <circle cx="31" cy="9" r="3.8" fill="#ffdc9d" stroke="none"/>
+      </g>
+      <text x="117" y="64" fill="#a7e1d1" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3.6">PRACTICAL ALGORITHMS</text>
+      <text x="61" y="157" fill="#fffdf4" font-size="68" letter-spacing="2" font-weight="700">实用算法工具箱</text>
+      <text x="66" y="215" fill="#d1eae1" font-size="23" letter-spacing="1">食堂备餐　多站接驳　型材下料　无障碍通行</text>
+    </g>
+    <g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g transform="translate(746 87)">
+        <circle r="51" fill="#123e39" stroke="#f9d397" stroke-width="2.5"/>
+        <circle r="41" fill="#ffdfa8" stroke="none"/>
+        <g stroke="#613f1a">
+          <path d="M-24-1h48a24 24 0 0 1-48 0ZM-10 24h20M-12-9c-6-7 7-8 1-15M0-9c-6-8 8-9 1-18M12-9c-5-7 7-8 1-15"/>
+        </g>
+      </g>
+      <g transform="translate(902 182)">
+        <circle r="51" fill="#123e39" stroke="#8feccc" stroke-width="2.5"/>
+        <circle r="41" fill="#9befd3" stroke="none"/>
+        <g stroke="#134c43">
+          <rect x="-20" y="-23" width="40" height="41" rx="7"/>
+          <path d="M-20-14h40M-20 3h40M-14 18v6m28-6v6M-12 10h3m18 0h3M-26-10v8m52-8v8"/>
+        </g>
+      </g>
+      <g transform="translate(1053 86)">
+        <circle r="51" fill="#173c44" stroke="#a2cbff" stroke-width="2.5"/>
+        <circle r="41" fill="#b5d6ff" stroke="none"/>
+        <g stroke="#1b416d" transform="rotate(-42)">
+          <rect x="-27" y="-12" width="54" height="24" rx="3"/>
+          <path d="M-18-12v8m9-8v13m9-13v8m9-8v13m9-13v8"/>
+        </g>
+      </g>
+      <g transform="translate(1201 182)">
+        <circle r="51" fill="#1a374a" stroke="#cfb8ff" stroke-width="2.5"/>
+        <circle r="41" fill="#dccaff" stroke="none"/>
+        <g stroke="#493579">
+          <circle cx="-8" cy="-22" r="5.5" fill="#493579" stroke="none"/>
+          <path d="M-8-11l3 14h19l8 16 6-3M-6-6H9M-15-4a15 15 0 1 0 21 18"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
