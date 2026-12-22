@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.gz binary
+*.mp4 binary
+*.pdf binary
+*.docx binary
+# Keep recorded bytes unchanged across a checkout and a ZIP download.
+*.csv -text
+evidence/*.json -text
