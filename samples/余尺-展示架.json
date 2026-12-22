@@ -1,0 +1,45 @@
+{
+  "version": "stock/1",
+  "order": {
+    "title": "移动展示架",
+    "material": "2020 铝型材",
+    "raw": 3000,
+    "price": 4800,
+    "kerf": 3,
+    "trim": 10,
+    "keep": 300,
+    "flush": false,
+    "parts": [
+      {
+        "name": "立柱",
+        "mm": 1310,
+        "count": 4
+      },
+      {
+        "name": "长横梁",
+        "mm": 860,
+        "count": 4
+      },
+      {
+        "name": "背撑",
+        "mm": 645,
+        "count": 2
+      },
+      {
+        "name": "短梁",
+        "mm": 370,
+        "count": 2
+      }
+    ],
+    "offcuts": [
+      {
+        "id": "A-17",
+        "mm": 1590
+      },
+      {
+        "id": "B-04",
+        "mm": 1070
+      }
+    ]
+  }
+}

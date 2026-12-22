@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>实用算法工具箱　离线原型与验证记录</title>
+<style>
+:root{--ink:#172c30;--mute:#526460;--accent:#185843;--border:#dce2dc;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#f5f6f1;font-size:16px}*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}
+main,header,footer{width:min(1220px,92%);margin:auto}header,.actions,.extra,.topline,footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header{justify-content:space-between;border-bottom:1px solid #ccd6ce;padding:21px 0}.logo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:bold}.mark{width:36px;height:36px}
+small,footer{font-size:13px;color:var(--mute);line-height:1.85}.pill{font-size:12px;padding:4px 10px;border-radius:6px;background:#e5eee7;color:var(--accent);letter-spacing:1px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#9a5025}a:focus-visible{outline:3px solid #d6943f;outline-offset:5px}
+.headline{display:flex;justify-content:space-between;align-items:end;padding:32px 0 23px;gap:16px;flex-wrap:wrap}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;line-height:1.3}.headline p{margin-top:7px}.headline .actions{padding-bottom:5px}p{font-size:15px;line-height:1.8;color:var(--mute)}
+.feature{display:grid;grid-template-columns:44% 56%;overflow:hidden;border-radius:19px;background:#143d35;color:white}
+.feature .copy{padding:34px 28px 32px 36px;align-self:center}.topline{font-size:13px;font-weight:600;letter-spacing:1px;color:#acd8c6}.num{font:italic 600 22px Georgia,serif;color:#f1c989}
+.feature h2{font-size:38px;margin:12px 0 6px}.feature p{color:#e1ece9}.feature .key{font-weight:600;color:white;font-size:18px;line-height:1.6}
+.feature .note{font-size:14px;margin:10px 0 18px;color:#d0e2dd}.feature a{color:white}.actions{gap:12px;font-size:14px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;background:var(--accent);font-size:15px;font-weight:600;color:white;text-decoration:none;border-radius:9px;transition:background .2s}
+.button:after{content:"↗";font:18px system-ui}.button:hover{background:#084739;color:white}.feature .button{background:#f6d8a3;color:#213b30}.feature .button:hover{background:#ffe8c2}.feature .video{font-weight:600;padding:11px 4px}.short{display:block;font-size:13px;margin-top:16px;opacity:.88}
+.screen{display:block;background:#e2eee5;overflow:hidden;line-height:0;align-self:stretch}.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.feature .screen{padding:27px 0 0 26px;background:linear-gradient(130deg,#25594b,#508567);position:relative}
+.feature img{width:calc(100% - 26px);height:auto;position:absolute;left:26px;top:26px;border-radius:9px 0 0 0;box-shadow:0 6px 22px #0003}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.card{display:grid;grid-template-columns:1.22fr 1fr;align-items:stretch;overflow:hidden;background:white;border:1px solid var(--border);border-radius:17px}
+.card .copy{padding:24px 22px}.card .topline,.card .num,.card h2{color:var(--accent)}.card .topline{gap:12px;font-size:13px}.card h2{font-size:27px;margin:6px 0}
+.card .actions{margin-top:15px}.card .button{font-size:14px;padding:9px 13px}
+.card .screen{position:relative;border-left:1px solid var(--border);background:#f6faf7}.card img{position:absolute;object-position:63% 30%}.stock{--accent:#23549c}.stock img{object-position:80% 30%}.card p{font-size:14px}
+.extra{padding:22px 25px;margin:20px 0 0;background:white;border:1px solid var(--border);border-radius:14px;justify-content:space-between}.extra h3{font-size:17px;margin-bottom:4px}.extra p{font-size:14px}.extra a{font-size:14px}
+footer{margin-top:23px;padding:19px 0 30px;border-top:1px solid var(--border);justify-content:space-between}footer a{margin-right:12px}
+@media(max-width:1100px){.grid .card{grid-template-columns:1fr}.grid .screen{order:-1;height:164px;border-bottom:1px solid var(--border)}.grid .screen img{object-position:50% 27%}.feature .screen img{top:50%;transform:translateY(-50%);width:105%}.feature{grid-template-columns:48% 52%}}
+@media(max-width:790px){.feature,.grid{grid-template-columns:1fr}.feature .copy{padding:24px}.feature .screen{height:clamp(180px,54vw,385px);padding:0}.feature .screen img{position:static;width:100%;transform:none}.headline{padding-top:22px}.actions{gap:12px}.grid,.extra{margin-top:14px}.grid{gap:14px}header{gap:6px}header small{font-size:12px}.extra{padding:19px}.feature h2{font-size:33px}.feature .key{font-size:16px}}
+@media print{.screen{display:none}.feature,.card{display:block}.feature,.feature *{color:black!important;background:white!important}.extra,.card{break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="logo"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#155442" rx="10"/><g stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h9l4 5h7M8 18h8l5-5M8 27h9l5-5h6"/><circle cx="27" cy="14" r="2" fill="#f9d49b" stroke="#f9d49b"/></g></svg>实用算法工具箱 <span class="pill">离线版</span></div><small>本机离线运行　/　2026 年 12 月 22 日验收</small></header>
+<main>
+<div class="headline"><div><h1>从三个具体问题开始</h1><p>用 Chrome 或 Edge 打开。刷新或关闭前，在「文件」里保存完整 JSON。</p></div><div class="actions"><a href="output/docx/项目说明与试点手册.docx" download>试点手册与空白表 ↓</a><a href="阶段验收.md">验收记录</a></div></div>
+<article class="feature"><div class="copy"><div class="topline"><span class="num">01</span>食堂按需供餐</div>
+<h2>饭量簿</h2><p class="key">午餐预报 480 份，首批应该做多少？</p>
+<p class="note">先试合成窗口，再看法国南特的 11,629 个站点日。当天修正后平均偏差从 21.97 降到 20.96 份，多备却有所增加。还没有本地厨余实测。</p>
+<div class="actions"><a class="button" href="dist/饭量簿.html">打开饭量簿</a><a class="video" href="output/饭量簿-离线演示.mp4">▷　82 秒操作演示</a></div>
+<a class="short" href="docs/01-饭量簿交接.md">看演示步骤、参照和退步案例</a></div>
+<a class="screen" aria-label="进入饭量簿" href="dist/饭量簿.html"><img src="evidence/screens/meal-home.png" alt="饭量簿模拟窗口建议 465 份，首批 455 份"></a></article>
+<section class="grid" aria-label="另外两个方向">
+<article class="card"><div class="copy"><div class="topline"><span class="num">02</span>乡镇预约接驳</div><h2>归线</h2><p>一辆车送四个人。比较 24 种顺序，多用 2 分钟能让绕行最多的乘客少坐 8 分钟。可试封桥和到站重排。</p><div class="actions"><a class="button" href="dist/归线.html">打开归线</a><a href="docs/02-归线交接.md">跨月复算</a></div></div>
+<a class="screen" href="dist/归线.html" aria-label="进入归线"><img src="evidence/screens/route-home.png" alt="四人四站模拟接驳路线"></a></article>
+<article class="card stock"><div class="copy"><div class="topline"><span class="num">03</span>实验室型材再利用</div><h2>余尺</h2><p>做 12 件展示架零件，怎么排料才能少买一根？登记尾段并开下一批，查看单笔节料为何可能增加总采购。</p><div class="actions"><a class="button" href="dist/余尺.html">打开余尺</a><a href="docs/03-余尺交接.md">连续订单对照</a></div></div>
+<a class="screen" href="dist/余尺.html" aria-label="进入余尺"><img src="evidence/screens/stock-home.png" alt="余尺展示架下料模拟排料图"></a></article>
+</section>
+<aside class="extra"><div><h3>保留原型　连步</h3><p>120 组模拟校园里，11 组覆盖人次更多，109 组持平。总计多 185 人次，所选方案估价多 55,500 元。</p></div><div class="actions"><a href="docs/附录-连步完整评估.md">完整评估</a><a href="dist/连步.html">运行连步 ↗</a></div></aside>
+</main>
+<footer><span>示例与回测结果仅供参考，实际效果需要现场验证。</span><div><a href="README.md">复现命令</a><a href="docs/GitHub与许可.md">GitHub 与许可</a><a href="docs/现场验证清单.md">现场验证清单</a></div></footer>
+</body></html>

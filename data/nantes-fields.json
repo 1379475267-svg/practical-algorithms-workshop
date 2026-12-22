@@ -1,0 +1,55 @@
+{
+  "url": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_nombre-convives-jour-cantine-nantes-2011",
+  "retrieved_utc": "2026-12-22",
+  "source_sha256": "67d27deb2bd6333adb7dfa01c755e3a109602a4ed3c3a94124dbd190ddd49e3f",
+  "source": "Ville de Nantes",
+  "license": "Licence Ouverte 2.0",
+  "modified": "2020-12-15T07:00:00+00:00",
+  "fields": [
+    {
+      "name": "site_id",
+      "label": "Identifiant du site",
+      "type": "int"
+    },
+    {
+      "name": "site_type",
+      "label": "Type de site",
+      "type": "text"
+    },
+    {
+      "name": "date",
+      "label": "Date",
+      "type": "date"
+    },
+    {
+      "name": "prevision",
+      "label": "Prévision",
+      "type": "int"
+    },
+    {
+      "name": "reel",
+      "label": "Réel",
+      "type": "int"
+    },
+    {
+      "name": "site_nom",
+      "label": "Nom du site",
+      "type": "text"
+    },
+    {
+      "name": "site_nom_sal",
+      "label": "Nom du site système",
+      "type": "text"
+    },
+    {
+      "name": "reel_s",
+      "label": "Réel système",
+      "type": "int"
+    },
+    {
+      "name": "prevision_s",
+      "label": "Prévision système",
+      "type": "int"
+    }
+  ]
+}

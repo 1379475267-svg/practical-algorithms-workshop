@@ -1,0 +1,13 @@
+{
+  "sequences": 80,
+  "orders": 960,
+  "shorteningMm": [
+    0,
+    5
+  ],
+  "methods": 3,
+  "replayed": 5760,
+  "bars": 28722,
+  "balanceErrors": 0,
+  "tableDifferences": 0
+}

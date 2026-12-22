@@ -1,0 +1,53 @@
+{
+  "started": "2026-12-22T05:32:35+00:00",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "node": "v24.14.1",
+  "result": "passed",
+  "steps": [
+    {
+      "command": "python scripts/prepare_tlc.py",
+      "exit": 0,
+      "seconds": 0.7
+    },
+    {
+      "command": "python scripts/transfer_check.py",
+      "exit": 0,
+      "seconds": 0.31
+    },
+    {
+      "command": "python scripts/independent_check.py route route-fair",
+      "exit": 0,
+      "seconds": 20.18
+    },
+    {
+      "command": "npm run audit:stock",
+      "exit": 0,
+      "seconds": 1.8
+    },
+    {
+      "command": "python scripts/stock_flow_check.py",
+      "exit": 0,
+      "seconds": 0.22
+    },
+    {
+      "command": "python scripts/independent_check.py stock stock-extra stock-rotation",
+      "exit": 0,
+      "seconds": 52.72
+    },
+    {
+      "command": "python scripts/stock_flow_check.py --prove",
+      "exit": 0,
+      "seconds": 68.76
+    }
+  ],
+  "objectives": {
+    "route": 240,
+    "route-fair": 240,
+    "stock": 180,
+    "stock-extra": 96,
+    "stock-rotation": 180
+  },
+  "finished": "2026-12-22T05:35:00+00:00",
+  "log_sha256": "0cf58788dddbb9251eadda68b148e62d90feee2131addc065740fbf7f280dac3"
+}

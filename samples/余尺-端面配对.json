@@ -1,0 +1,26 @@
+{
+  "version": "stock/1",
+  "order": {
+    "title": "端面配对验证",
+    "material": "试样 • 方条",
+    "raw": 2000,
+    "price": 4800,
+    "kerf": 4,
+    "trim": 0,
+    "keep": 300,
+    "flush": true,
+    "parts": [
+      {
+        "name": "边梁",
+        "mm": 1180,
+        "count": 2
+      },
+      {
+        "name": "纵梁",
+        "mm": 816,
+        "count": 2
+      }
+    ],
+    "offcuts": []
+  }
+}

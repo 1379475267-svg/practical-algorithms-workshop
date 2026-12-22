@@ -1,0 +1,341 @@
+$ python scripts/prepare_meals.py
+{
+  "source": "Ville de Nantes",
+  "title": "Nombre de convives par jour et par cantine à Nantes depuis 2011",
+  "catalog_modified": "2020-12-15",
+  "download_date_utc": "2026-12-21",
+  "license": "Licence Ouverte 2.0",
+  "licenseUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "url": "https://www.data.gouv.fr/datasets/nombre-de-convives-par-jour-et-par-cantine-a-nantes-depuis-2011",
+  "csv": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_nombre-convives-jour-cantine-nantes-2011/exports/csv?use_labels=true",
+  "sha256_original": "8d1616c122900e0bad49dd1b16cd650fc70588b498442aa7e9ffcbddd6009ac2",
+  "scope": "2017–2019, pairs in [1, 999], unique site ID + name + date, >=60 valid pre-2019 days",
+  "cohort": 88,
+  "sites_with_2019": 87,
+  "counts": {
+    "raw": 138564,
+    "outside_window": 101698,
+    "missing_site": 0,
+    "missing_pair": 0,
+    "zero_pair": 1035,
+    "out_of_range": 12,
+    "duplicate": 0,
+    "short_history": 80,
+    "pre_2019": 24110,
+    "test_2019": 11629
+  },
+  "sha256_extract": "c048dd29f52e5b5be807ab2fe639d1e882d8c5c57af2a8aaa10be750b9600dd1"
+}
+
+
+exit 0
+
+$ npm run audit:meal
+
+> practical-algorithms-workshop@1.0.0 audit:meal
+> node scripts/meal-audit.mjs
+
+audit sameDay equal 68 19 4.594 1.33
+audit sameDay supply 84 3 20.593 2.144
+audit sameDay excess 65 22 5.941 0.666
+audit twoWeeks equal 41 46 1.732 -0.006
+audit twoWeeks supply 70 17 17.821 0.87
+audit twoWeeks excess 50 36 3.059 -0.369
+audit threeWeeks equal 39 47 1.299 -0.127
+audit threeWeeks supply 65 22 17.105 0.505
+audit threeWeeks excess 50 37 2.664 -0.436
+audit blind equal 80 7 9.506 2.331
+audit blind supply 87 0 31.96 6.282
+audit blind excess 82 5 7.259 0.49
+
+exit 0
+
+$ python scripts/meal_check.py
+Independent replay {'ambiguous_records': 0, 'ambiguous_groups': 0, 'eligible_groups': 88, 'daily_predictions': 139548, 'sets': 12, 'individual_fields': 1535028, 'duplicates': 0, 'independent_counts_match': True, 'first_differences': []}
+name_type [(2019, 0, 10833, 4.545), (2019, 14, 10833, 1.691), (2019, 21, 10833, 1.241)]
+allow_zero_actual [(2019, 0, 12082, 3.473), (2019, 14, 12082, 1.18), (2019, 21, 12082, 0.782)]
+frozen_cohort_new_years [(2020, 0, 9382, 4.674), (2020, 14, 9382, -0.653), (2020, 21, 9382, -1.837), (2021, 0, 11431, 12.6), (2021, 14, 11431, 9.048), (2021, 21, 11431, 8.199), (2022, 0, 5450, 6.857), (2022, 14, 5450, -11.657), (2022, 21, 5450, -16.718)]
+
+exit 0
+
+$ npm run verify
+
+> practical-algorithms-workshop@1.0.0 verify
+> npm run check && npm test && npm run build && npm run bench && npm run ui
+
+
+> practical-algorithms-workshop@1.0.0 check
+> tsc --noEmit
+
+
+> practical-algorithms-workshop@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ 两段配合、优先目标、预算阈值与逐段挑选 (3.4398ms)
+✔ 核验有效期边界、重复路段、缺失记录和无效日均按约束处理 (0.5222ms)
+✔ 片区 CSV、完整 JSON、超预算试选和导出表往返 (6.1129ms)
+✔ 多组随机图，逐子集用 Dijkstra 核对所有需求，并验证预算阈值 (1318.6493ms)
+✔ Excel TSV 末行空白一列或多列，含或不含 BOM、CRLF、LF (3.1269ms)
+✔ 首列空、引号内制表符和换行均保留，空白表、错引号和超限表可辨认 (1.2926ms)
+✔ 连步现场记录最后三格为空仍可完整复导，真正缺列仍拒绝 (2.7324ms)
+✔ 空白单元格与缺列分开处理，另三项目必填值不会被默认为 0 (0.6331ms)
+✔ 库存按实测值结转，低于阈值不入库，禁止重复登记并能撤销 (7.1006ms)
+✔ 未使用库存不变，拒绝无效实测值和不守恒导入 (1.4643ms)
+✔ 导入会先检查可排性，审批过的尾长和采购根数必须能由本单还原 (2.3446ms)
+✔ 库存沿用 96 根，避免新料与自定义库存重号，超界有解释 (1.9078ms)
+✔ 连续周转的登记、批次模式、导出与继承，旧任务默认单笔节料 (1.5127ms)
+✔ 长台账按 UTF-8 字节数自动紧凑导出 (71.7911ms)
+✔ 平稳序列、冷启动、供餐上限和缺失预报均有明确处理 (7.676ms)
+✔ 篡改目标日和未来实到数，不得改变目标日建议或之前的滚动预测 (6.554ms)
+✔ 整批加权损失最优性与约束，逐一遍历可用备餐量验证 (12.2203ms)
+✔ 分批补餐上限、手工增减与售罄提示 (0.4806ms)
+✔ 格式校验、重复日期、CSV 与项目文件往返 (7.4457ms)
+✔ 公开数据归档校验、入组和固定 2019 测试集边界 (8.6586ms)
+✔ 提前 21 天锁定历史，决策日及以后改动实到不会改变决定 (7.8603ms)
+✔ 公开来源在带注释 CSV、旧版 JSON 和回测导出中均可追溯 (6.6822ms)
+✔ 四个终点逐一核算，公平方案与最短里程都能区别于最快方案 (4.7034ms)
+✔ 所有展示路段均可还原出相同的行车分钟和米数，封桥时不会穿越封闭路段 (3.6066ms)
+✔ 八站穷尽排序，固定下一站，已走路段不被后续拥堵改写 (68.0131ms)
+✔ 单站返程、时限恰好、历史记录及加权人数 (0.2199ms)
+✔ 倒序时间、负值、缺站、超员、重复站与不完整数据必须明确拒绝 (0.2954ms)
+✔ 导入 CSV、OSRM 与完整项目文件，拒绝不可达和替代值 (1.5621ms)
+✔ 重排后的每个候选都和逐段复算一致，遵守到达优先级 (15.1403ms)
+✔ 12 件展示架，采购、锯缝、不可留用短段、下次库存各自守恒 (6.6721ms)
+✔ 端面恰好吻合可少占一个锯缝，尾端余量不足一个锯缝时禁止强行拼入 (1.1288ms)
+✔ 超长零件仅能匹配较短余料的精确端面，不能依赖虚构原料 (1.0721ms)
+✔ 达到预算只返回已验证可行解，不冒充最优，余料编号不复用 (0.6378ms)
+✔ 拒绝重复编号、非法数量、异构列和长度越界 (0.4484ms)
+✔ 随机小单分别穷举复核四级目标和采购下界 (36.6987ms)
+✔ 仅用一月生成任务，二月只对固定顺序打分 (3.201ms)
+✔ 逐项检查跨月四站样本、持平与退步总数和 CSV (108.6399ms)
+✔ 餐前对照和已用样本不受后续更改影响，实到补登后计算绝对偏差 (13.0706ms)
+✔ 不合并演练、补记、非正常日和预定日期不一致的记录 (1.1073ms)
+✔ 直接揭晓状态随文件保持，已看建议不能登记为先报人工 (1.8416ms)
+✔ 留存复算拒绝重复日期、未来样本和与记录不符的建议值 (1.6737ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1450.3241
+
+> practical-algorithms-workshop@1.0.0 build
+> node scripts/build.mjs
+
+归线 142 KiB
+余尺 134 KiB
+饭量簿 944 KiB
+连步 126 KiB
+
+> practical-algorithms-workshop@1.0.0 bench
+> node scripts/bench.mjs
+
+access 120 {
+  subsets: 20160,
+  budget: 2136000,
+  demand: 40628,
+  now: 21862,
+  served: 30068,
+  greedy: 29883,
+  cost: 1209500,
+  greedyCost: 1154000,
+  pairs: 1645,
+  pairsGreedy: 1636,
+  ifPairs: 30058,
+  pairsIfTrips: 1641
+} 11 8 3
+transfer {
+  tasks: 3960,
+  better: 1582,
+  worse: 101,
+  equal: 2277,
+  oracleMatches: 3525,
+  janMinutes: 275786,
+  janGreedyMinutes: 284119,
+  febEstimatedSeconds: 16576934.5,
+  febGreedySeconds: 17098783,
+  febOracleSeconds: 16549469.5,
+  improvementPct: 3.0519628209797145,
+  maxSlower: 320.5,
+  maxFaster: 2011.5
+}
+route {
+  seed: 20261221,
+  n: 240,
+  perSize: 40,
+  back: 84,
+  totals: {
+    input: 16823,
+    greedy: 13164,
+    fast: 12323,
+    fastLate: 576,
+    greedyLate: 550,
+    aware: 13755,
+    awareLate: 135,
+    worst: 9953,
+    fairWorst: 9585,
+    fair: 14038
+  },
+  fasterThanGreedy: 177,
+  tieWithGreedy: 63,
+  percentVsInput: 26.75,
+  percentVsGreedy: 6.39,
+  fewerLateThanGreedy: 165,
+  allOnTimePossible: 174,
+  tradeCount: 62,
+  tradeMeanCost: 4.564516129032258,
+  tradeMeanSaved: 5.935483870967742,
+  runtime: {
+    node: 'v24.14.1',
+    cpu: 'Intel(R) Core(TM) Ultra 9 275HX',
+    platform: 'win32',
+    arch: 'x64',
+    msBySize: {
+      '3': [Object],
+      '4': [Object],
+      '5': [Object],
+      '6': [Object],
+      '7': [Object],
+      '8': [Object]
+    },
+    elapsedSec: 4.3458305
+  },
+  example: [
+    {
+      goal: 'time',
+      order: '镇客运站 → 竹溪口 → 荷塘村 → 石桥村 → 新田社',
+      time: 41,
+      metres: 13620,
+      max: 31,
+      possible: 17,
+      greedyTime: 41,
+      input: 67,
+      arrival: [Array]
+    },
+    {
+      goal: 'fair',
+      order: '镇客运站 → 新田社 → 竹溪口 → 荷塘村 → 石桥村',
+      time: 43,
+      metres: 14900,
+      max: 23,
+      possible: 17,
+      greedyTime: 41,
+      input: 67,
+      arrival: [Array]
+    },
+    {
+      goal: 'people',
+      order: '镇客运站 → 竹溪口 → 荷塘村 → 石桥村 → 新田社',
+      time: 41,
+      metres: 13620,
+      max: 31,
+      possible: 17,
+      greedyTime: 41,
+      input: 67,
+      arrival: [Array]
+    },
+    {
+      goal: 'km',
+      order: '镇客运站 → 竹溪口 → 新田社 → 石桥村 → 荷塘村',
+      time: 43,
+      metres: 13410,
+      max: 25,
+      possible: 17,
+      greedyTime: 41,
+      input: 67,
+      arrival: [Array]
+    }
+  ]
+}
+stock {
+  seed: 20261222,
+  n: 180,
+  totals: {
+    greedy: 807,
+    fresh: 800,
+    without: 924,
+    greedyLoss: 59267,
+    loss: 28245,
+    kept: 571495,
+    proven: 180,
+    purchaseProven: 180
+  },
+  budget: 180000,
+  fewerBars: 7,
+  percentFewerBars: 0.87,
+  lowerLoss: 134,
+  higherLoss: 1,
+  percentLessLoss: 52.34,
+  maxItems: 22,
+  runtime: {
+    node: 'v24.14.1',
+    cpu: 'Intel(R) Core(TM) Ultra 9 275HX',
+    platform: 'win32',
+    arch: 'x64',
+    medianMs: 0.124,
+    p95Ms: 1.752,
+    elapsedSec: 0.07553120000000035
+  },
+  example: {
+    best: [ 3, 222, 5, -364 ],
+    greedy: [ 4, 969, 6, -2617 ],
+    noReuse: [ 4, 104, 4, -458 ],
+    kept: 728,
+    net: 10710,
+    length: 11660
+  }
+}
+stock-extra 96 pattern 96 proven 96
+meal 同等权重 68 19 4.59 17.56 -0.58 [ 3.19, 6.26 ]
+meal 优先保供 84 3 20.59 65.22 -32.89 [ 16.89, 24.14 ]
+meal 优先控余 65 22 5.94 -44.7 16.06 [ 3.52, 8.6 ]
+
+> practical-algorithms-workshop@1.0.0 ui
+> node scripts/ui.mjs
+
+route 双击文件路径离线加载
+route 10 种屏宽无整页横向溢出
+route 说明弹窗、下载 JSON/CSV 和错误表头提示
+route 跨月复算 3960 组导出内容与归档相符，能筛选退步和载入单组
+route 四站目标切换、封桥重算与路线回放
+route 枚举明细、方案预览、锁定实到、拥堵重排与撤销
+route 编辑座位校验、新建和自动填充反向矩阵
+route OSRM 方阵导入、八站冲突和 40320 条对照导出
+route 模板复导与完整文件复原
+route 未发现外部网络请求或浏览器错误
+stock 双击文件路径离线加载
+stock 10 种屏宽无整页横向溢出
+stock 说明弹窗、下载 JSON/CSV 和错误表头提示
+stock 超长零件导入被拦截，原订单未被替换
+stock 周转模式切换、两组模拟结果与逐根缩短情景
+stock 数量调整、清单核对、实测入库、结转新单、重载与撤销
+stock 非法工艺参数提示、端面例外与大任务预算提示
+stock 模拟实测两批结转任务恢复与连续周转策略继承
+stock 模板复导与完整文件复原
+stock 未发现外部网络请求或浏览器错误
+meal 双击文件路径离线加载
+meal 10 种屏宽无整页横向溢出
+meal 说明弹窗、下载 JSON/CSV 和错误表头提示
+meal 餐前留存、导出后重载、补录实到、核算偏差、演练不计入同期统计
+meal 预报修正、权重切换、首批补餐、产能限制与历史回测
+meal 维护供餐记录、售罄筛选与移除
+meal 四个决策条件、复算、退步站点逐日数据、来源及跨年检验
+meal 87 处数据复算、切换试验、站点检索与载入
+meal 两份随包模拟 CSV 复导后仍保留合成来源
+meal 仅用测试夹具验证本地先报人工、建议遮挡、同期汇总及直接揭晓排除规则
+meal 模板复导与完整文件复原
+meal 未发现外部网络请求或浏览器错误
+access 双击文件路径离线加载
+access 10 种屏宽无整页横向溢出
+access 说明弹窗、下载 JSON/CSV 和错误表头提示
+access Excel TSV 粘贴，末行四格为空，带或不带末尾换行均复导成功，缺列拒绝
+access AssertionError [ERR_ASSERTION]: 找不到 试选已超过预算
+    at has (file:///workspace/scripts/ui.mjs:33:29)
+    at async file:///workspace/scripts/ui.mjs:374:40
+    at async testApp (file:///workspace/scripts/ui.mjs:108:4)
+    at async file:///workspace/scripts/ui.mjs:356:2 []
+
+exit 1
+

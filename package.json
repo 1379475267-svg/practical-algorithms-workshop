@@ -1,0 +1,33 @@
+{
+  "name": "practical-algorithms-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "乡镇接驳、型材下料、食堂备餐与校园无障碍改造的四个离线决策工具",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "audit:meal": "node scripts/meal-audit.mjs",
+    "audit:stock": "node scripts/stock-sequences.mjs",
+    "demo:meal": "node scripts/rehearse-meal.mjs",
+    "ui": "node scripts/ui.mjs",
+    "verify": "npm run check && npm test && npm run build && npm run bench && npm run ui"
+  },
+  "dependencies": {
+    "lucide-preact": "1.94.0",
+    "papaparse": "5.7.2",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/papaparse": "5.5.3",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

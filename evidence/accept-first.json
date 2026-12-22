@@ -1,0 +1,78 @@
+{
+  "started": "2026-12-22T06:09:26+00:00",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "node": "v24.14.1",
+  "result": "passed",
+  "steps": [
+    {
+      "command": "python scripts/prepare_meals.py",
+      "exit": 0,
+      "seconds": 0.48
+    },
+    {
+      "command": "npm run audit:meal",
+      "exit": 0,
+      "seconds": 8.22
+    },
+    {
+      "command": "python scripts/meal_check.py",
+      "exit": 0,
+      "seconds": 6.37
+    },
+    {
+      "command": "npm run verify",
+      "exit": 0,
+      "seconds": 57.92
+    },
+    {
+      "command": "npm run demo:meal",
+      "exit": 0,
+      "seconds": 30.02
+    },
+    {
+      "command": "python scripts/network_check.py",
+      "exit": 0,
+      "seconds": 3.02
+    }
+  ],
+  "tests": {
+    "tests": 41,
+    "pass": 41,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "html_sha256": {
+    "余尺.html": "00b1104a42333cd6a6bf3d6412895007f0ab37fd2b706b68422d7ee3312a37ae",
+    "归线.html": "10f84612455b7853d83d01b34774dcca94cb427cebf41c310c4ac31f55c665af",
+    "连步.html": "754a2d626efe5486f16fa5a8071c5fc6b26e04f7441379656b3299cf12129923",
+    "饭量簿.html": "fe5dccce6be4b3bfaa3efffe0f0d7761db8b1f82e183c4f2ac10548c40d7a384"
+  },
+  "browser": "159.0.8154.113",
+  "offline_workflow_groups": {
+    "route": 10,
+    "stock": 10,
+    "meal": 12,
+    "access": 8
+  },
+  "meal_browsers": [
+    {
+      "name": "Chrome",
+      "version": "159.0.8154.113",
+      "passed": true,
+      "settings": 12,
+      "cells": 270
+    },
+    {
+      "name": "Edge",
+      "version": "159.0.4402.72",
+      "passed": true,
+      "settings": 12,
+      "cells": 270
+    }
+  ],
+  "finished": "2026-12-22T06:11:12+00:00",
+  "log_sha256": "8ed8a1041e4c531d9d4a181c5deafe570dc2f272a2a027c8c30305ee8cdcf4eb"
+}

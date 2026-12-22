@@ -1,0 +1,101 @@
+{
+  "version": "stock/2",
+  "order": {
+    "title": "模拟序列 1 第 2 单",
+    "material": "同截面条料",
+    "raw": 3000,
+    "price": 4800,
+    "trim": 10,
+    "kerf": 3,
+    "keep": 300,
+    "flush": false,
+    "parts": [
+      {
+        "name": "配件 1",
+        "mm": 1295,
+        "count": 2
+      },
+      {
+        "name": "配件 2",
+        "mm": 825,
+        "count": 2
+      },
+      {
+        "name": "配件 3",
+        "mm": 1095,
+        "count": 4
+      },
+      {
+        "name": "配件 4",
+        "mm": 760,
+        "count": 2
+      },
+      {
+        "name": "配件 5",
+        "mm": 480,
+        "count": 3
+      }
+    ],
+    "offcuts": [
+      {
+        "id": "R01-01",
+        "mm": 914
+      }
+    ],
+    "turnover": true
+  },
+  "posted": true,
+  "ledger": [
+    {
+      "batch": 1,
+      "title": "模拟序列 1 第 1 单",
+      "material": "同截面条料",
+      "turnover": true,
+      "fresh": 2,
+      "price": 4800,
+      "receipts": [
+        {
+          "source": "新料 01",
+          "id": "R01-01",
+          "planned": 919,
+          "measured": 914
+        }
+      ],
+      "inventory": [
+        {
+          "id": "R01-01",
+          "mm": 914
+        }
+      ],
+      "spent": []
+    },
+    {
+      "batch": 2,
+      "title": "模拟序列 1 第 2 单",
+      "material": "同截面条料",
+      "turnover": true,
+      "fresh": 4,
+      "price": 4800,
+      "receipts": [
+        {
+          "source": "新料 01",
+          "id": "R02-01",
+          "planned": 929,
+          "measured": 924
+        }
+      ],
+      "inventory": [
+        {
+          "id": "R02-01",
+          "mm": 924
+        }
+      ],
+      "spent": [
+        {
+          "id": "R01-01",
+          "mm": 914
+        }
+      ]
+    }
+  ]
+}

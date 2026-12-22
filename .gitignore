@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+.research/
+.qa/
+tmp/
+output/*
+!output/饭量簿-离线演示.mp4
+!output/docx/
+output/docx/*
+!output/docx/项目说明与试点手册.docx
+__pycache__/
+*.tmp
+*.log
+dist/*
+!dist/*.html
+artifacts/
+.DS_Store

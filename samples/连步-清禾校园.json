@@ -1,0 +1,252 @@
+{
+  "version": "lianbu-1",
+  "campus": {
+    "name": "清禾校园",
+    "profile": "假设全程无台阶，沿途坡道和通道可独立使用",
+    "asOf": "2026-12-22",
+    "days": 90,
+    "nodes": [
+      {
+        "name": "松园宿舍",
+        "x": 13,
+        "y": 21
+      },
+      {
+        "name": "北广场",
+        "x": 33,
+        "y": 21
+      },
+      {
+        "name": "连廊",
+        "x": 56,
+        "y": 21
+      },
+      {
+        "name": "教学楼",
+        "x": 85,
+        "y": 21
+      },
+      {
+        "name": "校南门",
+        "x": 13,
+        "y": 78
+      },
+      {
+        "name": "食堂",
+        "x": 33,
+        "y": 78
+      },
+      {
+        "name": "图书馆",
+        "x": 56,
+        "y": 78
+      },
+      {
+        "name": "体育馆",
+        "x": 85,
+        "y": 78
+      },
+      {
+        "name": "东侧门",
+        "x": 85,
+        "y": 49
+      },
+      {
+        "name": "竹园宿舍",
+        "x": 13,
+        "y": 49
+      }
+    ],
+    "links": [
+      {
+        "a": 0,
+        "b": 1,
+        "state": "pass",
+        "metres": 110,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "广场北侧步道"
+      },
+      {
+        "a": 9,
+        "b": 0,
+        "state": "pass",
+        "metres": 80,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "宿舍区小路"
+      },
+      {
+        "a": 4,
+        "b": 9,
+        "state": "pass",
+        "metres": 100,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "南门步道"
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "state": "pass",
+        "metres": 125,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "食堂西侧通道"
+      },
+      {
+        "a": 5,
+        "b": 6,
+        "state": "pass",
+        "metres": 140,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "馆前步道"
+      },
+      {
+        "a": 7,
+        "b": 8,
+        "state": "pass",
+        "metres": 75,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "体育馆外廊"
+      },
+      {
+        "a": 8,
+        "b": 3,
+        "state": "pass",
+        "metres": 85,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "教学楼东侧通道"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "state": "block",
+        "metres": 110,
+        "cost": 5000,
+        "checked": "2026-12-17",
+        "note": "北廊西口高差"
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "state": "block",
+        "metres": 140,
+        "cost": 7000,
+        "checked": "2026-12-17",
+        "note": "教学楼侧门台阶"
+      },
+      {
+        "a": 6,
+        "b": 7,
+        "state": "block",
+        "metres": 134,
+        "cost": 4000,
+        "checked": "2026-12-17",
+        "note": "馆外缘石断点"
+      },
+      {
+        "a": 9,
+        "b": 5,
+        "state": "block",
+        "metres": 124,
+        "cost": 3500,
+        "checked": "2026-12-17",
+        "note": "食堂近道门槛"
+      },
+      {
+        "a": 2,
+        "b": 8,
+        "state": "block",
+        "metres": 155,
+        "cost": 9000,
+        "checked": "2026-12-17",
+        "note": "东廊入口台阶"
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "state": "unknown",
+        "metres": 165,
+        "cost": 0,
+        "checked": "",
+        "note": "广场南口施工，需复核"
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "state": "pass",
+        "metres": 135,
+        "cost": 0,
+        "checked": "2026-07-01",
+        "note": "中庭连廊，记录已过期"
+      },
+      {
+        "a": 6,
+        "b": 8,
+        "state": "block",
+        "metres": 123,
+        "cost": 0,
+        "checked": "2026-12-17",
+        "note": "东阶梯，暂无估价"
+      }
+    ],
+    "needs": [
+      {
+        "from": 0,
+        "to": 3,
+        "trips": 32,
+        "limit": 470
+      },
+      {
+        "from": 9,
+        "to": 3,
+        "trips": 18,
+        "limit": 540
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "trips": 12,
+        "limit": 200
+      },
+      {
+        "from": 0,
+        "to": 6,
+        "trips": 6,
+        "limit": 390
+      },
+      {
+        "from": 5,
+        "to": 7,
+        "trips": 5,
+        "limit": 320
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "trips": 4,
+        "limit": 330
+      },
+      {
+        "from": 9,
+        "to": 5,
+        "trips": 15,
+        "limit": 250
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "trips": 6,
+        "limit": 250
+      }
+    ]
+  },
+  "budget": 12000,
+  "target": "trips",
+  "custom": null,
+  "selected": 0
+}

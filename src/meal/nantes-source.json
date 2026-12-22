@@ -1,0 +1,27 @@
+{
+  "source": "Ville de Nantes",
+  "title": "Nombre de convives par jour et par cantine à Nantes depuis 2011",
+  "catalog_modified": "2020-12-15",
+  "download_date_utc": "2026-12-21",
+  "license": "Licence Ouverte 2.0",
+  "licenseUrl": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+  "url": "https://www.data.gouv.fr/datasets/nombre-de-convives-par-jour-et-par-cantine-a-nantes-depuis-2011",
+  "csv": "https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_nombre-convives-jour-cantine-nantes-2011/exports/csv?use_labels=true",
+  "sha256_original": "8d1616c122900e0bad49dd1b16cd650fc70588b498442aa7e9ffcbddd6009ac2",
+  "scope": "2017–2019, pairs in [1, 999], unique site ID + name + date, >=60 valid pre-2019 days",
+  "cohort": 88,
+  "sites_with_2019": 87,
+  "counts": {
+    "raw": 138564,
+    "outside_window": 101698,
+    "missing_site": 0,
+    "missing_pair": 0,
+    "zero_pair": 1035,
+    "out_of_range": 12,
+    "duplicate": 0,
+    "short_history": 80,
+    "pre_2019": 24110,
+    "test_2019": 11629
+  },
+  "sha256_extract": "c048dd29f52e5b5be807ab2fe639d1e882d8c5c57af2a8aaa10be750b9600dd1"
+}

@@ -1,0 +1,17 @@
+{
+  "source_sha256": "67aed80724688df2e1989a3e80cc70307fa93d94ccc6b5bec517820c19a7a15e",
+  "totals": {
+    "tasks": 3960,
+    "worse": 101,
+    "janMinutes": 275786,
+    "janGreedyMinutes": 284119,
+    "febEstimatedSeconds": 16576934.5,
+    "febGreedySeconds": 17098783.0,
+    "febOracleSeconds": 16549469.5,
+    "oracleMatches": 3525,
+    "equal": 2277,
+    "better": 1582
+  },
+  "orders": 95040,
+  "failed_tasks": []
+}

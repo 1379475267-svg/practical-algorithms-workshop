@@ -1,0 +1,193 @@
+$ python scripts/prepare_tlc.py
+[237, 236, 161, 162, 186, 138, 140, 239, 170, 132, 142, 163]
+jan {'raw': 3475226, 'filtered': 858085, 'selected': 175582, 'min_pair': 84, 'missing': 0}
+feb {'raw': 3577543, 'filtered': 811789, 'selected': 157135, 'min_pair': 84, 'missing': 0}
+
+exit 0
+
+$ python scripts/transfer_check.py
+{'source_sha256': '67aed80724688df2e1989a3e80cc70307fa93d94ccc6b5bec517820c19a7a15e', 'totals': {'tasks': 3960, 'worse': 101, 'janMinutes': 275786, 'janGreedyMinutes': 284119, 'febEstimatedSeconds': 16576934.5, 'febGreedySeconds': 17098783.0, 'febOracleSeconds': 16549469.5, 'oracleMatches': 3525, 'equal': 2277, 'better': 1582}, 'orders': 95040, 'failed_tasks': []}
+
+exit 0
+
+$ python scripts/independent_check.py route route-fair
+route 40 / 240 1.4s
+route 80 / 240 2.7s
+route 120 / 240 4.3s
+route 160 / 240 5.8s
+route 200 / 240 7.3s
+route 240 / 240 8.8s
+{'solver': 'OR-Tools CP-SAT 9.15.6755', 'kind': 'route', 'cases': 240, 'model': 'circuit', 'optimal': 240, 'matches': 240, 'provedMismatches': [], 'elapsedSeconds': 8.804}
+route-fair 40 / 240 1.8s
+route-fair 80 / 240 3.3s
+route-fair 120 / 240 5.0s
+route-fair 160 / 240 6.9s
+route-fair 200 / 240 8.7s
+route-fair 240 / 240 10.6s
+{'solver': 'OR-Tools CP-SAT 9.15.6755', 'kind': 'route-fair', 'cases': 240, 'model': 'circuit', 'optimal': 240, 'matches': 240, 'provedMismatches': [], 'elapsedSeconds': 10.565}
+
+exit 0
+
+$ npm run audit:stock
+
+> practical-algorithms-workshop@1.0.0 audit:stock
+> node scripts/stock-sequences.mjs
+
+stock-chains {
+  phase: 'initial',
+  seed: 274009,
+  gap: 0,
+  series: 40,
+  totals: {
+    orders: 480,
+    product: 4742765,
+    new_bars: 1769,
+    greedy_bars: 1717,
+    loss: 99127,
+    greedy_loss: 206214,
+    inventory: 465108,
+    greedy_inventory: 202021,
+    proved: 480,
+    rotating: 1697,
+    rotating_loss: 185529,
+    rotating_inventory: 162706,
+    rotating_proved: 480
+  },
+  maxLots: 39,
+  fewerBars: 0,
+  moreBars: 33,
+  lowerLoss: 40,
+  higherLoss: 0,
+  rotationFewer: 20,
+  rotationMore: 0,
+  rotationLessLoss: 29,
+  rotationMoreLoss: 11
+}
+stock-chains {
+  phase: 'initial',
+  seed: 274009,
+  gap: 5,
+  series: 40,
+  totals: {
+    orders: 480,
+    product: 4742765,
+    new_bars: 1773,
+    greedy_bars: 1719,
+    loss: 117118,
+    greedy_loss: 215314,
+    inventory: 459117,
+    greedy_inventory: 198921,
+    proved: 480,
+    rotating: 1700,
+    rotating_loss: 191764,
+    rotating_inventory: 165471,
+    rotating_proved: 480
+  },
+  maxLots: 39,
+  fewerBars: 0,
+  moreBars: 34,
+  lowerLoss: 40,
+  higherLoss: 0,
+  rotationFewer: 18,
+  rotationMore: 0,
+  rotationLessLoss: 30,
+  rotationMoreLoss: 10
+}
+stock-chains {
+  phase: 'holdout',
+  seed: 675019,
+  gap: 0,
+  series: 40,
+  totals: {
+    orders: 480,
+    product: 4714810,
+    new_bars: 1749,
+    greedy_bars: 1702,
+    loss: 97939,
+    greedy_loss: 202774,
+    inventory: 434251,
+    greedy_inventory: 188416,
+    proved: 480,
+    rotating: 1684,
+    rotating_loss: 180992,
+    rotating_inventory: 156198,
+    rotating_proved: 480
+  },
+  maxLots: 34,
+  fewerBars: 1,
+  moreBars: 32,
+  lowerLoss: 40,
+  higherLoss: 0,
+  rotationFewer: 18,
+  rotationMore: 0,
+  rotationLessLoss: 32,
+  rotationMoreLoss: 7
+}
+stock-chains {
+  phase: 'holdout',
+  seed: 675019,
+  gap: 5,
+  series: 40,
+  totals: {
+    orders: 480,
+    product: 4714810,
+    new_bars: 1752,
+    greedy_bars: 1703,
+    loss: 112915,
+    greedy_loss: 209656,
+    inventory: 428275,
+    greedy_inventory: 184534,
+    proved: 480,
+    rotating: 1683,
+    rotating_loss: 185482,
+    rotating_inventory: 148708,
+    rotating_proved: 480
+  },
+  maxLots: 33,
+  fewerBars: 0,
+  moreBars: 32,
+  lowerLoss: 40,
+  higherLoss: 0,
+  rotationFewer: 20,
+  rotationMore: 0,
+  rotationLessLoss: 33,
+  rotationMoreLoss: 6
+}
+
+exit 0
+
+$ python scripts/stock_flow_check.py
+initial 0 OK 1440 orders 0 solved
+initial 5 OK 2880 orders 0 solved
+holdout 0 OK 4320 orders 0 solved
+holdout 5 OK 5760 orders 0 solved
+{'sequences': 80, 'orders': 960, 'shorteningMm': [0, 5], 'methods': 3, 'replayed': 5760, 'bars': 28722, 'balanceErrors': 0, 'tableDifferences': 0}
+
+exit 0
+
+$ python scripts/independent_check.py stock stock-extra stock-rotation
+stock 40 / 180 7.7s
+stock 80 / 180 13.2s
+stock 120 / 180 21.8s
+stock 160 / 180 28.3s
+{'solver': 'OR-Tools CP-SAT 9.15.6755', 'kind': 'stock', 'cases': 180, 'model': 'per-bar assignment', 'optimal': 180, 'matches': 180, 'provedMismatches': [], 'elapsedSeconds': 31.94}
+stock-extra 40 / 96 5.1s
+stock-extra 80 / 96 11.3s
+{'solver': 'OR-Tools CP-SAT 9.15.6755', 'kind': 'stock-extra', 'cases': 96, 'model': 'per-bar assignment', 'optimal': 96, 'matches': 96, 'provedMismatches': [], 'elapsedSeconds': 12.669}
+stock-rotation 40 / 180 0.8s
+stock-rotation 80 / 180 2.5s
+stock-rotation 120 / 180 5.2s
+stock-rotation 160 / 180 6.8s
+{'solver': 'OR-Tools CP-SAT 9.15.6755', 'kind': 'stock-rotation', 'cases': 180, 'model': 'composition counts', 'optimal': 180, 'matches': 180, 'provedMismatches': [], 'elapsedSeconds': 7.36}
+
+exit 0
+
+$ python scripts/stock_flow_check.py --prove
+initial 0 OK 1440 orders 960 solved
+initial 5 OK 2880 orders 1920 solved
+holdout 0 OK 4320 orders 2880 solved
+holdout 5 OK 5760 orders 3840 solved
+{'sequences': 80, 'orders': 960, 'shorteningMm': [0, 5], 'methods': 3, 'replayed': 5760, 'bars': 28722, 'balanceErrors': 0, 'tableDifferences': 0, 'solver': 'OR-Tools CP-SAT 9.15.6755', 'model': 'independent pattern multiplicities', 'checkedPlanObjectives': 3840, 'objectiveMismatches': 0}
+
+exit 0
+

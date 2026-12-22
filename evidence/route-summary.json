@@ -1,0 +1,126 @@
+{
+  "seed": 20261221,
+  "n": 240,
+  "perSize": 40,
+  "back": 84,
+  "totals": {
+    "input": 16823,
+    "greedy": 13164,
+    "fast": 12323,
+    "fastLate": 576,
+    "greedyLate": 550,
+    "aware": 13755,
+    "awareLate": 135,
+    "worst": 9953,
+    "fairWorst": 9585,
+    "fair": 14038
+  },
+  "fasterThanGreedy": 177,
+  "tieWithGreedy": 63,
+  "percentVsInput": 26.75,
+  "percentVsGreedy": 6.39,
+  "fewerLateThanGreedy": 165,
+  "allOnTimePossible": 174,
+  "tradeCount": 62,
+  "tradeMeanCost": 4.564516129032258,
+  "tradeMeanSaved": 5.935483870967742,
+  "runtime": {
+    "node": "v24.14.1",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "platform": "win32",
+    "arch": "x64",
+    "msBySize": {
+      "3": {
+        "median": 0.044,
+        "p95": 0.122
+      },
+      "4": {
+        "median": 0.025,
+        "p95": 0.103
+      },
+      "5": {
+        "median": 0.063,
+        "p95": 0.255
+      },
+      "6": {
+        "median": 0.348,
+        "p95": 3.694
+      },
+      "7": {
+        "median": 2.994,
+        "p95": 6.868
+      },
+      "8": {
+        "median": 39.364,
+        "p95": 59.331
+      }
+    },
+    "elapsedSec": 3.7068146
+  },
+  "example": [
+    {
+      "goal": "time",
+      "order": "镇客运站 → 竹溪口 → 荷塘村 → 石桥村 → 新田社",
+      "time": 41,
+      "metres": 13620,
+      "max": 31,
+      "possible": 17,
+      "greedyTime": 41,
+      "input": 67,
+      "arrival": [
+        "11:27",
+        "11:39",
+        "11:48",
+        "12:00"
+      ]
+    },
+    {
+      "goal": "fair",
+      "order": "镇客运站 → 新田社 → 竹溪口 → 荷塘村 → 石桥村",
+      "time": 43,
+      "metres": 14900,
+      "max": 23,
+      "possible": 17,
+      "greedyTime": 41,
+      "input": 67,
+      "arrival": [
+        "11:29",
+        "11:41",
+        "11:53",
+        "12:02"
+      ]
+    },
+    {
+      "goal": "people",
+      "order": "镇客运站 → 竹溪口 → 荷塘村 → 石桥村 → 新田社",
+      "time": 41,
+      "metres": 13620,
+      "max": 31,
+      "possible": 17,
+      "greedyTime": 41,
+      "input": 67,
+      "arrival": [
+        "11:27",
+        "11:39",
+        "11:48",
+        "12:00"
+      ]
+    },
+    {
+      "goal": "km",
+      "order": "镇客运站 → 竹溪口 → 新田社 → 石桥村 → 荷塘村",
+      "time": 43,
+      "metres": 13410,
+      "max": 25,
+      "possible": 17,
+      "greedyTime": 41,
+      "input": 67,
+      "arrival": [
+        "11:27",
+        "11:40",
+        "11:52",
+        "12:02"
+      ]
+    }
+  ]
+}

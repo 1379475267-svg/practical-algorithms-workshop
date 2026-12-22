@@ -1,0 +1,10 @@
+{
+  "networkx": "3.7",
+  "source_sha256": "4fbd4bf1976e2661a3dac44e59cb850cb434f8c7600a1e5b7688d0396bd16275",
+  "cases": 120,
+  "subsets": 20160,
+  "distances": 376848,
+  "budget_winners": 240,
+  "frontier_points": 972,
+  "failures": []
+}

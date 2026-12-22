@@ -1,0 +1,81 @@
+{
+  "version": "route/1",
+  "trip": {
+    "title": "公开区间试算 3671",
+    "seats": 4,
+    "origin": "分区 239",
+    "start": 600,
+    "minutes": [
+      [
+        0,
+        56,
+        19,
+        6,
+        21
+      ],
+      [
+        58,
+        0,
+        49,
+        59,
+        52
+      ],
+      [
+        18,
+        52,
+        0,
+        16,
+        24
+      ],
+      [
+        7,
+        59,
+        18,
+        0,
+        16
+      ],
+      [
+        20,
+        54,
+        28,
+        17,
+        0
+      ]
+    ],
+    "metres": null,
+    "stops": [
+      {
+        "name": "分区 132",
+        "people": 1,
+        "dwell": 1,
+        "due": null
+      },
+      {
+        "name": "分区 140",
+        "people": 1,
+        "dwell": 1,
+        "due": null
+      },
+      {
+        "name": "分区 142",
+        "people": 1,
+        "dwell": 1,
+        "due": null
+      },
+      {
+        "name": "分区 186",
+        "people": 1,
+        "dwell": 1,
+        "due": null
+      }
+    ]
+  },
+  "rules": {
+    "goal": "time",
+    "respect": true,
+    "back": false,
+    "traffic": 100,
+    "done": [],
+    "first": null
+  }
+}

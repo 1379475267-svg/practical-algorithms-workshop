@@ -1,0 +1,53 @@
+{
+  "seed": 20261222,
+  "n": 180,
+  "totals": {
+    "greedy": 807,
+    "fresh": 800,
+    "without": 924,
+    "greedyLoss": 59267,
+    "loss": 28245,
+    "kept": 571495,
+    "proven": 180,
+    "purchaseProven": 180
+  },
+  "budget": 180000,
+  "fewerBars": 7,
+  "percentFewerBars": 0.87,
+  "lowerLoss": 134,
+  "higherLoss": 1,
+  "percentLessLoss": 52.34,
+  "maxItems": 22,
+  "runtime": {
+    "node": "v24.14.1",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "platform": "win32",
+    "arch": "x64",
+    "medianMs": 0.095,
+    "p95Ms": 1.217,
+    "elapsedSec": 0.06420470000000023
+  },
+  "example": {
+    "best": [
+      3,
+      222,
+      5,
+      -364
+    ],
+    "greedy": [
+      4,
+      969,
+      6,
+      -2617
+    ],
+    "noReuse": [
+      4,
+      104,
+      4,
+      -458
+    ],
+    "kept": 728,
+    "net": 10710,
+    "length": 11660
+  }
+}

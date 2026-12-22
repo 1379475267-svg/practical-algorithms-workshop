@@ -1,0 +1,142 @@
+{
+  "seed": 193061,
+  "n": 120,
+  "totals": {
+    "subsets": 20160,
+    "budget": 2136000,
+    "demand": 40628,
+    "now": 21862,
+    "served": 30068,
+    "greedy": 29883,
+    "cost": 1209500,
+    "greedyCost": 1154000,
+    "pairs": 1645,
+    "pairsGreedy": 1636,
+    "ifPairs": 30058,
+    "pairsIfTrips": 1641
+  },
+  "moreTrips": 11,
+  "morePairs": 8,
+  "tradeoffs": 3,
+  "runtime": {
+    "medianMs": 0.20939999999998804,
+    "p95Ms": 1.021799999999999
+  },
+  "example": {
+    "total": 98,
+    "now": {
+      "mask": 0,
+      "ids": [],
+      "cost": 0,
+      "served": 27,
+      "pairs": 2,
+      "walk": 4875,
+      "lengths": [
+        null,
+        null,
+        125,
+        445,
+        null,
+        null,
+        225,
+        null
+      ]
+    },
+    "best": {
+      "mask": 3,
+      "ids": [
+        7,
+        8
+      ],
+      "cost": 12000,
+      "served": 77,
+      "pairs": 4,
+      "walk": 24315,
+      "lengths": [
+        360,
+        440,
+        125,
+        445,
+        825,
+        805,
+        225,
+        965
+      ]
+    },
+    "greedy": {
+      "mask": 12,
+      "ids": [
+        9,
+        10
+      ],
+      "cost": 7500,
+      "served": 48,
+      "pairs": 6,
+      "walk": 8774,
+      "lengths": [
+        638,
+        558,
+        125,
+        344,
+        274,
+        294,
+        124,
+        134
+      ]
+    },
+    "thresholds": [
+      [
+        0,
+        27,
+        2
+      ],
+      [
+        3500,
+        33,
+        3
+      ],
+      [
+        4000,
+        42,
+        5
+      ],
+      [
+        7500,
+        48,
+        6
+      ],
+      [
+        12000,
+        77,
+        4
+      ],
+      [
+        15500,
+        83,
+        5
+      ],
+      [
+        16000,
+        92,
+        7
+      ],
+      [
+        19500,
+        98,
+        8
+      ]
+    ],
+    "checks": [
+      {
+        "id": 13,
+        "extra": 10,
+        "connections": 2
+      },
+      {
+        "id": 12,
+        "extra": 0,
+        "connections": 0
+      }
+    ]
+  }
+}

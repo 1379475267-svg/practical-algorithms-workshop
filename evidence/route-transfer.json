@@ -1,0 +1,73 @@
+{
+  "source": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "dates": [
+    "2025-01",
+    "2025-02"
+  ],
+  "areas": 12,
+  "result": {
+    "tasks": 3960,
+    "better": 1582,
+    "worse": 101,
+    "equal": 2277,
+    "oracleMatches": 3525,
+    "janMinutes": 275786,
+    "janGreedyMinutes": 284119,
+    "febEstimatedSeconds": 16576934.5,
+    "febGreedySeconds": 17098783,
+    "febOracleSeconds": 16549469.5,
+    "improvementPct": 3.0519628209797145,
+    "maxSlower": 320.5,
+    "maxFaster": 2011.5
+  },
+  "airportCounts": [
+    {
+      "n": 0,
+      "tasks": 1260,
+      "better": 556,
+      "worse": 49,
+      "equal": 655,
+      "oracleMatches": 1091,
+      "janMinutes": 60739,
+      "janGreedyMinutes": 63513,
+      "febEstimatedSeconds": 3575453.5,
+      "febGreedySeconds": 3738269,
+      "febOracleSeconds": 3569049,
+      "improvementPct": 4.355371429931876,
+      "maxSlower": 102.5,
+      "maxFaster": 1095
+    },
+    {
+      "n": 1,
+      "tasks": 2100,
+      "better": 863,
+      "worse": 44,
+      "equal": 1193,
+      "oracleMatches": 1884,
+      "janMinutes": 160708,
+      "janGreedyMinutes": 165354,
+      "febEstimatedSeconds": 9702914,
+      "febGreedySeconds": 9996420.5,
+      "febOracleSeconds": 9687512.5,
+      "improvementPct": 2.9361159827160144,
+      "maxSlower": 320.5,
+      "maxFaster": 1333
+    },
+    {
+      "n": 2,
+      "tasks": 600,
+      "better": 163,
+      "worse": 8,
+      "equal": 429,
+      "oracleMatches": 550,
+      "janMinutes": 54339,
+      "janGreedyMinutes": 55252,
+      "febEstimatedSeconds": 3298567,
+      "febGreedySeconds": 3364093.5,
+      "febOracleSeconds": 3292908,
+      "improvementPct": 1.9478204158118628,
+      "maxSlower": 124,
+      "maxFaster": 2011.5
+    }
+  ]
+}

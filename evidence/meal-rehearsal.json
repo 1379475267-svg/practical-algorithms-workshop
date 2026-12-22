@@ -1,0 +1,207 @@
+{
+  "file": "饭量簿.html",
+  "sha256": "fe5dccce6be4b3bfaa3efffe0f0d7761db8b1f82e183c4f2ac10548c40d7a384",
+  "offline": true,
+  "runs": [
+    {
+      "engine": "Chrome",
+      "checks": [
+        "关闭浏览器上下文，在全新上下文重开文件并完成餐后对照",
+        "短时间连续切换决策时点和权重，最终结果未串组",
+        "全部 12 组实验与归档逐行逐项一致，包含站点得失计数",
+        "强制重算和缓存切换后数据一致",
+        "窄屏逐日核对、揭晓偏差和查看跨年退步结果"
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "runs": [
+        {
+          "timing": "sameDay",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 243796
+        },
+        {
+          "timing": "sameDay",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 318748
+        },
+        {
+          "timing": "sameDay",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 412105
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 251109
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 329878
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 424733
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 252216
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 332750
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 426461
+        },
+        {
+          "timing": "blind",
+          "setting": "equal",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 263349
+        },
+        {
+          "timing": "blind",
+          "setting": "supply",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 340939
+        },
+        {
+          "timing": "blind",
+          "setting": "excess",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 442363
+        }
+      ],
+      "version": "159.0.8154.113",
+      "passed": true
+    },
+    {
+      "engine": "Edge",
+      "checks": [
+        "关闭浏览器上下文，在全新上下文重开文件并完成餐后对照",
+        "短时间连续切换决策时点和权重，最终结果未串组",
+        "全部 12 组实验与归档逐行逐项一致，包含站点得失计数",
+        "强制重算和缓存切换后数据一致",
+        "窄屏逐日核对、揭晓偏差和查看跨年退步结果"
+      ],
+      "errors": [],
+      "externalRequests": [],
+      "runs": [
+        {
+          "timing": "sameDay",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 243796
+        },
+        {
+          "timing": "sameDay",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 318748
+        },
+        {
+          "timing": "sameDay",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 412105
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 251109
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 329878
+        },
+        {
+          "timing": "twoWeeks",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 424733
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "equal",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 252216
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "supply",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 332750
+        },
+        {
+          "timing": "threeWeeks",
+          "setting": "excess",
+          "rows": 4,
+          "checkedCells": 24,
+          "cost": 426461
+        },
+        {
+          "timing": "blind",
+          "setting": "equal",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 263349
+        },
+        {
+          "timing": "blind",
+          "setting": "supply",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 340939
+        },
+        {
+          "timing": "blind",
+          "setting": "excess",
+          "rows": 3,
+          "checkedCells": 18,
+          "cost": 442363
+        }
+      ],
+      "version": "159.0.4402.72",
+      "passed": true
+    }
+  ]
+}

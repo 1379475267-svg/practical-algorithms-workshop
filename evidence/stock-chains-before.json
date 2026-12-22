@@ -1,0 +1,45 @@
+{
+  "seed": 274009,
+  "result": [
+    {
+      "gap": 0,
+      "series": 40,
+      "totals": {
+        "orders": 480,
+        "product": 4742765,
+        "new_bars": 1768,
+        "greedy_bars": 1717,
+        "loss": 100366,
+        "greedy_loss": 206214,
+        "inventory": 460869,
+        "greedy_inventory": 202021,
+        "proved": 465
+      },
+      "maxLots": 39,
+      "fewerBars": 0,
+      "moreBars": 32,
+      "lowerLoss": 40,
+      "higherLoss": 0
+    },
+    {
+      "gap": 5,
+      "series": 40,
+      "totals": {
+        "orders": 480,
+        "product": 4742765,
+        "new_bars": 1772,
+        "greedy_bars": 1719,
+        "loss": 118661,
+        "greedy_loss": 215314,
+        "inventory": 454574,
+        "greedy_inventory": 198921,
+        "proved": 466
+      },
+      "maxLots": 38,
+      "fewerBars": 0,
+      "moreBars": 34,
+      "lowerLoss": 40,
+      "higherLoss": 0
+    }
+  ]
+}

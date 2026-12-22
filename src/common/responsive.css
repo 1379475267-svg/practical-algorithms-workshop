@@ -1,0 +1,98 @@
+@media(max-width:1160px){
+ .bar-inner,.workspace,.site-foot{padding-inline:24px}
+ .bar-inner{gap:30px}
+ .appbar nav{gap:18px}
+ .local{display:none}
+ .hide-md{display:none}
+ .descriptor{font-size:12px}
+ .metric .figure{font-size:27px}
+}
+@media(max-width:970px){
+ .bar-inner,.workspace,.site-foot{padding-inline:18px}
+ .descriptor{display:none}
+ .bar-inner{gap:23px;min-height:62px}
+ .appbar nav{gap:12px}
+ .appbar nav button{font-size:13px}
+ .top-actions{gap:5px}
+ .btn,.btn.thin{font-size:13px}
+ .metrics{flex-wrap:wrap;row-gap:14px}
+ .metric{padding-inline:16px}
+ .pad{padding:18px}
+ .metric .figure{font-size:25px}
+ .fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ .bar-inner,.workspace,.site-foot{padding-inline:14px}
+ .bar-inner{min-height:unset;gap:0;flex-wrap:wrap}
+ .appbar nav{order:3;width:100%;justify-content:space-around;height:43px;overflow:auto;gap:5px}
+ .appbar nav button{font-size:13px;gap:5px}
+ .appbar nav button svg{width:16px}
+ .wordmark,.top-actions{height:57px}
+ .wordmark .logo{width:32px;height:32px}
+ .wordmark{gap:8px}
+ .brand-line{font-size:20px}
+ .btn,.btn.thin{padding-inline:11px}
+ .workspace{padding-top:18px}
+ h1{font-size:22px}
+ h2{font-size:16px}
+ .card-head{padding:14px 16px}
+ .page-title{margin-bottom:14px}
+ .page-title p{font-size:12px}
+ .site-foot{display:grid;gap:7px;justify-items:start}
+ .pad{padding:16px}
+ .stack{gap:12px}
+ .metric{flex:0 0 50%;padding-inline:17px}
+ .metric:nth-child(odd){border-left:none}
+ .metric .figure{font-size:26px}
+ .metrics{padding-block:14px}
+ .fields.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fields{gap:12px}
+ .modal{max-height:93dvh}
+ .modal-head,.modal-foot{padding:14px 15px}
+ .modal-body{padding:16px}
+ .modal-head h2{font-size:17px}
+ .modal-head p{font-size:12px}
+ .section-title{margin:16px 0 8px}
+ .segments{max-width:100%}
+ .segments button{font-size:13px;padding-inline:9px}
+ .row.responsive,.between.responsive{flex-wrap:wrap}
+ .chooser{max-width:100%}
+ .hide-sm{display:none!important}
+}
+@media(max-width:420px){
+ .wordmark .logo{width:30px;height:30px}
+ .brand-line{font-size:19px}
+ .btn.thin{padding-inline:9px}
+ .bar-inner,.workspace,.site-foot{padding-inline:12px}
+ .segments button{font-size:12px}
+ .appbar nav button{font-size:12px;padding:0 2px}
+ .top-actions{gap:3px}
+ .fields.four,.fields{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition:none!important;scroll-behavior:auto!important}}
+@page{size:A4 portrait;margin:12mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:9pt;color:#65716b}}
+@media print{
+ :root{font-size:12px;background:white}
+ body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .appbar nav,.top-actions,.link,dialog,.toast,.no-print,.pager{display:none!important}
+ .workspace,.bar-inner,.site-foot{padding:0;width:100%}
+ .site-foot{margin-top:9px;font-size:11px}
+ .appbar{border:0;margin-bottom:10px}
+ .bar-inner{min-height:40px}
+ .print-only{display:block}
+ .descriptor{display:block}
+ .pad{padding:13px}
+ .card{box-shadow:none;break-inside:avoid}
+ .metric{padding-inline:12px}
+ .metric .figure{font-size:22px}
+ .metric>span,.metric>small{font-size:11px}
+ .card-head{padding:10px 14px}
+ .page-title{margin-bottom:10px}
+ .metrics{padding-block:10px}
+ .table-wrap{overflow:visible}
+ th,td,td:first-child,td:last-child,th:first-child,th:last-child{padding:6px;font-size:11px}
+ tr{break-inside:avoid}
+ h1{font-size:20px}
+ h2{font-size:16px}
+ .stack{gap:10px}
+}
